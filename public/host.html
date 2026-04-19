@@ -68,6 +68,22 @@
     .danger { background: #ffe4e8; color: #a61b3c }
     .ok { background: #dcfce7; color: #166534 }
 
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      flex-direction: column;
+      align-items: stretch
+    }
+    .controls > button { align-self: center }
+
+    .hidden { display: none !important }
+    .small { color: var(--muted); font-size: 14px }
+    .status { margin-top: 10px; font-size: 14px; color: var(--muted) }
+
+    /* Teambar */
     .teambar {
       display: flex; gap: 10px; justify-content: center;
       flex-wrap: wrap; margin: 10px 0 16px
@@ -77,88 +93,8 @@
       border-color: var(--p);
       box-shadow: 0 0 0 3px rgba(0,159,227,.18)
     }
-    .cardwrap {
-      display: flex; justify-content: center;
-      align-items: center; min-height: 320px
-    }
-    .card {
-      width: min(100%, 520px);
-      min-height: 260px;
-      border-radius: 24px;
-      border: 2px solid #e4e7ec;
-      background: linear-gradient(180deg, #fff, #fafbff);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      box-shadow: var(--shadow)
-    }
-    .front {
-      font-size: 22px; font-weight: 900;
-      color: var(--p); letter-spacing: .3px; margin-bottom: 16px
-    }
-    .term { font-size: 38px; font-weight: 900; line-height: 1.05; margin-bottom: 10px }
-    .bullets { text-align: left; max-width: 320px; margin: 0; padding-left: 22px; color: #334155 }
-    .bullets li { margin: 6px 0; font-size: 18px }
 
-    .controls {
-      display: flex; gap: 10px; justify-content: center;
-      flex-wrap: wrap; margin-top: 16px;
-      flex-direction: column; align-items: stretch
-    }
-    .controls button { align-self: center }
-
-    .hidden { display: none !important }
-    .small { color: var(--muted); font-size: 14px }
-    .status { margin-top: 10px; font-size: 14px; color: var(--muted) }
-
-    /* Balken-Anzeige im Spielfeld */
-    #barsArea {
-      display: flex;
-      gap: 40px;
-      align-items: flex-end;
-      justify-content: center;
-      width: 100%;
-      max-width: 500px;
-      height: 180px;
-      margin: 0 auto 16px auto;
-    }
-    .team-col {
-      display: flex; flex-direction: column;
-      align-items: center; gap: 8px; flex: 1;
-    }
-    .team-score-num {
-      font-size: 28px; font-weight: 900; color: var(--ink);
-    }
-    .bar-track {
-      width: 100%; height: 120px;
-      background: var(--p2);
-      border-radius: 12px;
-      position: relative; overflow: hidden;
-      display: flex; align-items: flex-end;
-    }
-    .bar-fill {
-      width: 100%; border-radius: 10px;
-      transition: height 0.8s cubic-bezier(0.22,1,0.36,1);
-    }
-    #bar1 { background: var(--p); }
-    #bar2 { background: var(--p3); }
-    .team-bar-name {
-      font-size: 14px; font-weight: 700;
-      color: var(--muted); text-align: center;
-    }
-    .team-col.active .team-bar-name { color: var(--ink); }
-    .team-col.active .team-score-num { color: var(--p); }
-
-    /* Modus-Anzeige */
-    #modeBox {
-      text-align: center; margin: 8px 0 16px;
-    }
-    #modeEmoji { font-size: 52px; line-height: 1; }
-    #modeLabel { font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 4px; }
-
+    /* Timer Box */
     #timerBox {
       position: fixed;
       z-index: 10;
@@ -174,28 +110,18 @@
     }
     #timer {
       font-weight: 900; font-size: 22px;
-      background: var(--p2); padding: 8px 12px;
-      border-radius: 999px; min-width: 84px; text-align: center
+      background: var(--p2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      min-width: 84px;
+      text-align: center
     }
     #timer.urgent { color: #a61b3c; background: #ffe4e8; animation: pulse .5s infinite alternate; }
-    @keyframes pulse { from { opacity:1 } to { opacity:.4 } }
-
+    @keyframes pulse { from{opacity:1} to{opacity:.4} }
     #endRoundBtn { width: 100%; background: var(--p2); color: #000 }
     #endRoundBtn:hover { background: var(--p); color: #fff }
 
-    #swapCounter { font-size: 14px; margin-top: 4px; color: var(--p); font-weight: 600; align-self: center; }
-
-    #teamSwap {
-      position: fixed; top:0; left:0; right:0; bottom:0;
-      background: rgba(79,44,97,.95); color:#fff;
-      display: flex; align-items:center; justify-content:center;
-      z-index: 10000; font-size: 48px; font-weight: 900;
-      animation: fadeInOut 2s ease-in-out
-    }
-    @keyframes fadeInOut {
-      0%{opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{opacity:0}
-    }
-
+    /* Zurück Button */
     #backToMenuBtn {
       position: fixed; right: 16px; top: 16px; z-index: 10;
       background: var(--p2); color: #000; border: 0;
@@ -204,7 +130,56 @@
     }
     #backToMenuBtn:hover { background: var(--p); color: #fff }
 
-    /* Session Code Badge */
+    /* Teamwechsel Overlay */
+    #teamSwap {
+      position: fixed; top:0; left:0; right:0; bottom:0;
+      background: rgba(79,44,97,.95); color:#fff;
+      display: flex; align-items:center; justify-content:center;
+      z-index: 10000; font-size: 48px; font-weight: 900;
+      animation: fadeInOut 2s ease-in-out
+    }
+    @keyframes fadeInOut { 0%{opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{opacity:0} }
+
+    /* Punkte-Balken */
+    #barsArea {
+      display: flex;
+      gap: 40px;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      max-width: 500px;
+      height: 200px;
+      margin: 0 auto 20px auto;
+    }
+    .team-col {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 8px; flex: 1;
+    }
+    .team-score-num { font-size: 28px; font-weight: 900; color: var(--ink); }
+    .bar-track {
+      width: 100%; height: 130px;
+      background: var(--p2);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .bar-fill {
+      width: 100%; border-radius: 10px;
+      transition: height 0.8s cubic-bezier(0.22,1,0.36,1);
+      min-height: 0;
+    }
+    #bar1 { background: var(--p); }
+    #bar2 { background: var(--p3); }
+    .team-bar-name { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
+    .team-col.active .team-bar-name { color: var(--ink); }
+    .team-col.active .team-score-num { color: var(--p); }
+
+    /* Modus-Anzeige */
+    #modeBox { text-align: center; margin: 8px 0 16px; }
+    #modeEmoji { font-size: 56px; line-height: 1; }
+    #modeLabel { font-size: 16px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+
+    /* Session Code Badge - immer unten rechts */
     #sessionCodeBadge {
       position: fixed;
       bottom: 18px; right: 18px;
@@ -216,35 +191,45 @@
       color: var(--muted);
       font-weight: 600;
       z-index: 20;
-      display: none;
     }
     #sessionCodeBadge span {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--p);
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       display: block;
     }
 
-    /* Verbindungsstatus */
+    /* Verbindungs-Dot */
     #connDot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #aaa; display: inline-block; margin-right: 6px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #aaa; display: inline-block; margin-right: 5px; vertical-align: middle;
     }
     #connDot.ok { background: #22c55e; }
     #connDot.err { background: #ef4444; }
 
-    /* Btn row für Spielansicht */
-    .btn-pair {
-      display: flex; gap: 10px;
-      max-width: 400px; width: 100%; margin: 0 auto;
+    /* Kein-Karten Hinweis */
+    #noCardsHint {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #92400e;
+      text-align: center;
+      margin-top: 10px;
     }
+
+    /* Runde starten Bereich */
+    #roundControls { text-align: center; margin-top: 8px; }
+    #swapCounter { font-size: 14px; margin-top: 6px; color: var(--p); font-weight: 600; }
   </style>
 </head>
 <body>
+
   <div id="teamSwap" class="hidden"></div>
 
-  <!-- Session Code Badge (immer sichtbar im Spiel) -->
+  <!-- Session Code immer sichtbar -->
   <div id="sessionCodeBadge">
     Sitzungscode:<span id="sessionCodeDisplay">------</span>
   </div>
@@ -252,7 +237,7 @@
   <header>
     <div>
       <strong>Tabu Karten</strong>
-      <div class="small">Online Multiplayer</div>
+      <div class="small">Online Multiplayer Host</div>
     </div>
     <div class="small" id="headerStatus">
       <span id="connDot"></span>Verbinde…
@@ -260,50 +245,61 @@
   </header>
 
   <main>
-    <!-- HAUPTMENÜ -->
+
+    <!-- ═══════════════ HAUPTMENÜ ═══════════════ -->
     <section class="view active" id="menuView">
       <div class="menu">
         <div class="grid">
           <div><label>Team 1</label><input id="team1" value="Team 1"></div>
           <div><label>Team 2</label><input id="team2" value="Team 2"></div>
           <div><label>Zeit pro Runde (Sek.)</label><input id="roundTime" type="number" min="10" value="60"></div>
-          <div><label>Karten tauschen pro Runde</label><input id="maxSkips" type="number" min="1" value="3"></div>
+          <div><label>Nächste Karte pro Runde</label><input id="maxSkips" type="number" min="1" value="3"></div>
         </div>
+
         <div style="margin-top:12px">
           <label>Karten hinzufügen: 1 Karte pro Zeile im Format Begriff;Tabu1,Tabu2,Tabu3,Tabu4,Tabu5</label>
           <textarea id="importText" placeholder="Krankenhaus;Haus,Arzt,Krank,Medizin,Unfall"></textarea>
         </div>
-        <div><input type="file" id="fileInput"></div>
-        <div class="controls">
-          <button class="soft" id="addCards" type="button" style="align-self:center">Karten hinzufügen</button>
-          <button class="soft" id="loadSample" type="button" style="align-self:center">Beispielkarten laden</button>
-          <button class="primary" id="startGameBtn" type="button" style="align-self:center">Spiel starten</button>
+
+        <div style="margin-top:8px">
+          <label>Oder Datei hochladen (.txt)</label>
+          <input type="file" id="fileInput" accept=".txt,.csv">
         </div>
+
+        <div class="controls">
+          <button class="soft" id="addCardsBtn" type="button">Karten hinzufügen</button>
+          <button class="soft" id="loadSampleBtn" type="button">Beispielkarten laden</button>
+          <button class="primary" id="startGameBtn" type="button">Spiel starten</button>
+        </div>
+
         <div class="status" id="menuStatus"></div>
 
-        <!-- Session Code im Menü unten rechts -->
-        <div style="text-align:right; margin-top:14px; font-size:13px; color:var(--muted); font-weight:600;">
-          Sitzungscode: <span id="menuCodeDisplay" style="font-size:18px; font-weight:900; color:var(--p); letter-spacing:3px;">------</span>
+        <!-- Sitzungscode unten rechts im Menü -->
+        <div style="text-align:right; margin-top:16px; font-size:13px; color:var(--muted); font-weight:600;">
+          Sitzungscode: <span id="menuCodeDisplay" style="font-size:20px; font-weight:900; color:var(--p); letter-spacing:4px;">------</span>
         </div>
       </div>
     </section>
 
-    <!-- SPIELANSICHT -->
+    <!-- ═══════════════ SPIELANSICHT ═══════════════ -->
     <section class="view" id="gameView">
       <div class="board">
+
         <button id="backToMenuBtn" type="button" class="hidden">← Zurück zum Menü</button>
 
+        <!-- Timer (fixiert oben links) -->
         <div id="timerBox">
-          <div id="timer">00:00</div>
+          <div id="timer">01:00</div>
           <button class="danger" id="endRoundBtn" type="button">Runde beenden</button>
         </div>
 
+        <!-- Team Buttons -->
         <div class="teambar">
           <button id="teamBtn1" class="soft" type="button">Team 1</button>
           <button id="teamBtn2" class="soft" type="button">Team 2</button>
         </div>
 
-        <!-- Balken -->
+        <!-- Punkte-Balken -->
         <div id="barsArea">
           <div class="team-col active" id="col1">
             <div class="team-score-num" id="score1">0</div>
@@ -317,186 +313,37 @@
           </div>
         </div>
 
-        <!-- Modus -->
+        <!-- Modus Anzeige -->
         <div id="modeBox">
           <div id="modeEmoji">🗣️</div>
           <div id="modeLabel">Erklären</div>
         </div>
 
-        <div class="cardwrap">
-          <div class="card" id="card">
-            <div class="front" id="cardFront">Bereit</div>
-            <div class="term" id="term">Runde starten</div>
-            <ul class="bullets" id="bullets"></ul>
-          </div>
-        </div>
-
-        <div class="controls">
+        <!-- Runde starten -->
+        <div class="controls" id="roundControls">
           <button class="primary" id="roundBtn" type="button">Runde starten</button>
-          <div class="btn-pair">
-            <button class="danger hidden" id="nextBtn" type="button" style="flex:2">Nächste Karte</button>
-            <button class="ok hidden" id="guessedBtn" type="button" style="flex:1">✓ Richtig (0)</button>
-          </div>
-          <div id="swapCounter" class="hidden">Tausch möglich: 3</div>
+          <div id="swapCounter" class="hidden"></div>
         </div>
 
         <div class="status" id="gameStatus">Runde starten um zu beginnen.</div>
+        <div id="noCardsHint" class="hidden">⚠️ Alle Karten wurden gespielt! Bitte neue Karten im Menü hinzufügen.</div>
       </div>
     </section>
+
   </main>
 
   <script>
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
     let ws;
-    let sessionCode = '';
     let cardStore = [];
     let scores = { 1: 0, 2: 0 };
+    let currentMaxSkips = 3;
 
     const $ = id => document.getElementById(id);
 
     function fmt(s) {
       s = Math.max(0, s | 0);
       return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-    }
-
-    function connect() {
-      ws = new WebSocket(`${proto}//${location.host}/?role=host`);
-
-      ws.onopen = () => {
-        $('connDot').className = 'ok';
-        $('headerStatus').innerHTML = '<span id="connDot" class="ok"></span>Verbunden';
-      };
-
-      ws.onclose = () => {
-        $('connDot').className = 'err';
-        $('headerStatus').innerHTML = '<span id="connDot" class="err"></span>Getrennt – verbinde…';
-        setTimeout(connect, 2000);
-      };
-
-      ws.onmessage = ({ data }) => {
-        const msg = JSON.parse(data);
-
-        if (msg.type === 'fullState') {
-          sessionCode = msg.code;
-          $('menuCodeDisplay').textContent = msg.code;
-          $('sessionCodeDisplay').textContent = msg.code;
-          scores = msg.scores;
-          updateBars(scores);
-          updateTeamButtons(msg.currentTeam);
-          setMode(msg.roundMode);
-          $('timer').textContent = fmt(msg.remaining);
-        }
-
-        if (msg.type === 'tick') {
-          $('timer').textContent = fmt(msg.remaining);
-          $('timer').classList.toggle('urgent', msg.remaining <= 10);
-        }
-
-        if (msg.type === 'roundStart') {
-          $('roundBtn').classList.add('hidden');
-          $('nextBtn').classList.remove('hidden');
-          $('guessedBtn').classList.remove('hidden');
-          $('swapCounter').classList.remove('hidden');
-          $('swapCounter').textContent = `Tausch möglich: ${msg.maxSkips}`;
-          $('guessedBtn').textContent = '✓ Richtig (0)';
-          $('gameStatus').textContent = 'Runde läuft.';
-          $('timer').classList.remove('urgent');
-          setMode(msg.roundMode);
-          updateTeamButtons(msg.currentTeam);
-          if (msg.current) showCard(msg.current);
-        }
-
-        if (msg.type === 'roundEnd') {
-          scores = msg.scores;
-          updateBars(scores);
-          updateTeamButtons(msg.nextTeam);
-          setMode(msg.nextMode);
-          showTeamSwap(msg.teamNames[msg.nextTeam]);
-          $('roundBtn').classList.remove('hidden');
-          $('nextBtn').classList.add('hidden');
-          $('guessedBtn').classList.add('hidden');
-          $('swapCounter').classList.add('hidden');
-          $('timer').classList.remove('urgent');
-          $('term').textContent = 'Neue Runde!';
-          $('bullets').innerHTML = '';
-          $('cardFront').textContent = 'Bereit';
-          $('gameStatus').textContent = `Runde beendet. ${msg.teamNames[msg.nextTeam]} ist dran!`;
-          const rt = parseInt($('roundTime').value) || 60;
-          $('timer').textContent = fmt(rt);
-        }
-
-        if (msg.type === 'cardUpdate') {
-          if (msg.current) showCard(msg.current);
-          if (msg.guessedCount !== undefined) {
-            $('guessedBtn').textContent = `✓ Richtig (${msg.guessedCount})`;
-          }
-          if (msg.skips !== undefined) {
-            const left = (parseInt($('maxSkips').value) || 3) - msg.skips;
-            if (left <= 0) {
-              $('nextBtn').classList.add('hidden');
-              $('swapCounter').textContent = 'Kein Tausch mehr möglich';
-            } else {
-              $('swapCounter').textContent = `Tausch möglich: ${left}`;
-            }
-          }
-        }
-
-        if (msg.type === 'settings') {
-          $('team1').value = msg.teamNames[1];
-          $('team2').value = msg.teamNames[2];
-          updateTeamButtonLabels();
-        }
-      };
-
-      ws.onerror = () => ws.close();
-    }
-
-    function showCard(card) {
-      $('cardFront').textContent = card.term;
-      $('term').textContent = card.term;
-      $('bullets').innerHTML = card.tabs.map(t => `<li>${t}</li>`).join('');
-    }
-
-    function updateBars(s) {
-      const max = Math.max(s[1], s[2], 1);
-      $('bar1').style.height = Math.round((s[1] / max) * 90) + '%';
-      $('bar2').style.height = Math.round((s[2] / max) * 90) + '%';
-      $('score1').textContent = s[1];
-      $('score2').textContent = s[2];
-    }
-
-    function setMode(mode) {
-      if (mode === 'draw') {
-        $('modeEmoji').textContent = '🎨';
-        $('modeLabel').textContent = 'Malen';
-      } else {
-        $('modeEmoji').textContent = '🗣️';
-        $('modeLabel').textContent = 'Erklären';
-      }
-    }
-
-    function updateTeamButtons(activeTeam) {
-      updateTeamButtonLabels();
-      $('teamBtn1').classList.toggle('active', activeTeam === 1);
-      $('teamBtn2').classList.toggle('active', activeTeam === 2);
-      $('col1').classList.toggle('active', activeTeam === 1);
-      $('col2').classList.toggle('active', activeTeam === 2);
-    }
-
-    function updateTeamButtonLabels() {
-      const n1 = $('team1').value || 'Team 1';
-      const n2 = $('team2').value || 'Team 2';
-      $('teamBtn1').textContent = n1;
-      $('teamBtn2').textContent = n2;
-      $('barName1').textContent = n1;
-      $('barName2').textContent = n2;
-    }
-
-    function showTeamSwap(name) {
-      const el = $('teamSwap');
-      el.textContent = `${name} ist dran!`;
-      el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 2000);
     }
 
     function send(obj) {
@@ -513,17 +360,169 @@
       }).filter(Boolean);
     }
 
-    $('addCards').onclick = () => {
+    function updateBars(s) {
+      const max = Math.max(s[1], s[2], 1);
+      $('bar1').style.height = Math.round((s[1] / max) * 92) + '%';
+      $('bar2').style.height = Math.round((s[2] / max) * 92) + '%';
+      $('score1').textContent = s[1];
+      $('score2').textContent = s[2];
+    }
+
+    function setMode(mode) {
+      $('modeEmoji').textContent = mode === 'draw' ? '🎨' : '🗣️';
+      $('modeLabel').textContent = mode === 'draw' ? 'Malen' : 'Erklären';
+    }
+
+    function setActiveTeam(team) {
+      $('teamBtn1').classList.toggle('active', team === 1);
+      $('teamBtn2').classList.toggle('active', team === 2);
+      $('col1').classList.toggle('active', team === 1);
+      $('col2').classList.toggle('active', team === 2);
+    }
+
+    function updateTeamLabels() {
+      const n1 = $('team1').value || 'Team 1';
+      const n2 = $('team2').value || 'Team 2';
+      $('teamBtn1').textContent = n1;
+      $('teamBtn2').textContent = n2;
+      $('barName1').textContent = n1;
+      $('barName2').textContent = n2;
+    }
+
+    function showTeamSwap() {
+      const el = $('teamSwap');
+      el.textContent = 'Teamwechsel';
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    // WebSocket verbinden
+    function connect() {
+      ws = new WebSocket(`${proto}//${location.host}/?role=host`);
+
+      ws.onopen = () => {
+        $('connDot').className = 'ok';
+        $('headerStatus').innerHTML = '<span id="connDot" class="ok"></span>Verbunden';
+      };
+
+      ws.onclose = () => {
+        $('connDot').className = 'err';
+        $('headerStatus').innerHTML = '<span id="connDot" class="err"></span>Getrennt – verbinde…';
+        setTimeout(connect, 2000);
+      };
+
+      ws.onerror = () => ws.close();
+
+      ws.onmessage = ({ data }) => {
+        const msg = JSON.parse(data);
+
+        if (msg.type === 'fullState') {
+          $('sessionCodeDisplay').textContent = msg.code;
+          $('menuCodeDisplay').textContent = msg.code;
+          scores = msg.scores;
+          currentMaxSkips = msg.maxSkips;
+          updateBars(scores);
+          setMode(msg.roundMode);
+          setActiveTeam(msg.currentTeam);
+          $('timer').textContent = fmt(msg.remaining);
+          if (msg.roundActive) {
+            $('roundBtn').classList.add('hidden');
+            $('swapCounter').classList.remove('hidden');
+            $('swapCounter').textContent = `Tausch möglich: ${msg.maxSkips - msg.skips}`;
+            $('gameStatus').textContent = 'Runde läuft.';
+          }
+        }
+
+        if (msg.type === 'tick') {
+          $('timer').textContent = fmt(msg.remaining);
+          $('timer').classList.toggle('urgent', msg.remaining <= 10);
+        }
+
+        if (msg.type === 'roundStart') {
+          $('roundBtn').classList.add('hidden');
+          $('swapCounter').classList.remove('hidden');
+          $('swapCounter').textContent = `Tausch möglich: ${msg.maxSkips}`;
+          $('timer').classList.remove('urgent');
+          $('gameStatus').textContent = 'Runde läuft.';
+          $('noCardsHint').classList.add('hidden');
+          setMode(msg.roundMode);
+          setActiveTeam(msg.currentTeam);
+          currentMaxSkips = msg.maxSkips;
+        }
+
+        if (msg.type === 'roundEnd') {
+          scores = msg.scores;
+          updateBars(scores);
+          setActiveTeam(msg.nextTeam);
+          setMode(msg.nextMode);
+          showTeamSwap();
+          $('roundBtn').classList.remove('hidden');
+          $('swapCounter').classList.add('hidden');
+          $('timer').classList.remove('urgent');
+          $('timer').textContent = fmt(parseInt($('roundTime').value) || 60);
+          $('gameStatus').textContent = 'Runde beendet. Nächste Runde starten!';
+
+          // Team-Namen aus Nachricht aktualisieren
+          if (msg.teamNames) {
+            $('barName1').textContent = msg.teamNames[1];
+            $('barName2').textContent = msg.teamNames[2];
+          }
+        }
+
+        if (msg.type === 'cardUpdate') {
+          if (msg.skips !== undefined) {
+            const left = currentMaxSkips - msg.skips;
+            if (left <= 0) {
+              $('swapCounter').textContent = 'Kein Tausch mehr möglich';
+            } else {
+              $('swapCounter').textContent = `Tausch möglich: ${left}`;
+            }
+          }
+          // Keine Karten mehr
+          if (msg.cardsLeft === 0 && !msg.current) {
+            $('noCardsHint').classList.remove('hidden');
+            $('gameStatus').textContent = 'Alle Karten wurden aufgebraucht!';
+          }
+        }
+
+        if (msg.type === 'noCards') {
+          $('noCardsHint').classList.remove('hidden');
+          $('roundBtn').classList.remove('hidden');
+          $('swapCounter').classList.add('hidden');
+          $('gameStatus').textContent = 'Alle Karten wurden aufgebraucht. Bitte neue Karten im Menü hinzufügen.';
+        }
+
+        if (msg.type === 'settings') {
+          updateTeamLabels();
+        }
+      };
+    }
+
+    // ── Menü Events ──────────────────────────────────────
+
+    $('addCardsBtn').onclick = () => {
       const cards = parseCards($('importText').value);
-      if (!cards.length) { $('menuStatus').textContent = 'Keine gültigen Karten gefunden.'; return; }
+      if (!cards.length) {
+        $('menuStatus').textContent = 'Keine gültigen Karten im Textfeld gefunden.';
+        return;
+      }
       cardStore = [...cardStore, ...cards];
       send({ type: 'setCards', cards: cardStore });
       $('menuStatus').textContent = `${cards.length} Karten hinzugefügt. Gesamt: ${cardStore.length}`;
       $('importText').value = '';
     };
 
-    $('loadSample').onclick = () => {
-      $('importText').value = 'Krankenhaus;Haus,Arzt,Krank,Medizin,Unfall\nArzt;Doktor,Praxis,Medizin,Sprechzimmer,Untersuchung\nKrankenkasse;Versicherung,Beitrag,Karte,Arzt,bezahlen\nKrankenwagen;Auto,Rettung,Sirene,Notfall,fahren\nApotheke;Medikament,Tablette,Rezept,Drogerie,kaufen\nChirurg;Operation,Skalpell,Arzt,schneiden,Krankenhaus';
+    $('loadSampleBtn').onclick = () => {
+      $('importText').value = [
+        'Krankenhaus;Haus,Arzt,Krank,Medizin,Unfall',
+        'Arzt;Doktor,Praxis,Medizin,Sprechzimmer,Untersuchung',
+        'Krankenkasse;Versicherung,Beitrag,Karte,Arzt,bezahlen',
+        'Krankenwagen;Auto,Rettung,Sirene,Notfall,fahren',
+        'Apotheke;Medikament,Tablette,Rezept,Drogerie,kaufen',
+        'Chirurg;Operation,Skalpell,Arzt,schneiden,Krankenhaus',
+        'Flugzeug;Pilot,Fliegen,Airport,Reise,Himmel',
+        'Schule;Lehrer,Klasse,Lernen,Tafel,Hausaufgaben'
+      ].join('\n');
     };
 
     $('fileInput').onchange = e => {
@@ -532,30 +531,42 @@
       const reader = new FileReader();
       reader.onload = evt => {
         const cards = parseCards(evt.target.result);
-        if (!cards.length) { alert('Keine gültigen Karten!'); return; }
+        if (!cards.length) {
+          $('menuStatus').textContent = '⚠️ Keine gültigen Karten in der Datei gefunden. Format: Begriff;Tabu1,Tabu2';
+          return;
+        }
         cardStore = [...cardStore, ...cards];
         send({ type: 'setCards', cards: cardStore });
-        $('menuStatus').textContent = `${cards.length} Karten geladen. Gesamt: ${cardStore.length}`;
+        $('menuStatus').textContent = `✅ ${cards.length} Karten aus Datei geladen. Gesamt: ${cardStore.length}`;
       };
-      reader.readAsText(file);
+      reader.onerror = () => {
+        $('menuStatus').textContent = '⚠️ Fehler beim Lesen der Datei.';
+      };
+      reader.readAsText(file, 'UTF-8');
       e.target.value = '';
     };
 
     $('startGameBtn').onclick = () => {
-      if (!cardStore.length) { $('menuStatus').textContent = 'Bitte füge zuerst Karten hinzu!'; return; }
-      send({
+      if (!cardStore.length) {
+        $('menuStatus').textContent = '⚠️ Bitte füge zuerst Karten hinzu!';
+        return;
+      }
+      const settings = {
         type: 'setSettings',
         teamNames: { 1: $('team1').value || 'Team 1', 2: $('team2').value || 'Team 2' },
         maxSkips: parseInt($('maxSkips').value) || 3,
         roundTime: parseInt($('roundTime').value) || 60
-      });
-      updateTeamButtonLabels();
+      };
+      send(settings);
+      currentMaxSkips = settings.maxSkips;
+      updateTeamLabels();
+
       $('menuView').classList.remove('active');
       $('gameView').classList.add('active');
       $('timerBox').style.display = 'flex';
       $('backToMenuBtn').classList.remove('hidden');
-      $('sessionCodeBadge').style.display = 'block';
-      $('headerStatus').querySelector && ($('headerStatus').innerHTML = `<span id="connDot" class="ok"></span>Spiel`);
+      $('headerStatus').innerHTML = '<span id="connDot" class="ok"></span>Spiel läuft';
+      $('noCardsHint').classList.add('hidden');
     };
 
     $('backToMenuBtn').onclick = () => {
@@ -563,17 +574,24 @@
       $('gameView').classList.remove('active');
       $('timerBox').style.display = 'none';
       $('backToMenuBtn').classList.add('hidden');
-      $('sessionCodeBadge').style.display = 'none';
-      $('menuStatus').textContent = `${cardStore.length} Karten im Speicher.`;
+      $('headerStatus').innerHTML = '<span id="connDot" class="ok"></span>Hauptmenü';
+      $('menuStatus').textContent = `${cardStore.length} Karten im Speicher. Einstellungen können geändert werden.`;
     };
 
-    $('roundBtn').onclick = () => send({ type: 'startRound' });
+    // ── Spiel Events ──────────────────────────────────────
+
+    $('roundBtn').onclick = () => {
+      if (!cardStore.length) {
+        $('gameStatus').textContent = '⚠️ Keine Karten mehr! Bitte zurück zum Menü und neue Karten hinzufügen.';
+        $('noCardsHint').classList.remove('hidden');
+        return;
+      }
+      send({ type: 'startRound' });
+    };
+
     $('endRoundBtn').onclick = () => send({ type: 'endRound' });
 
-    $('nextBtn').onclick = () => send({ type: 'nextCard' });
-    $('guessedBtn').onclick = () => send({ type: 'guessed' });
-
-    ['team1','team2'].forEach(id => $('id') && $(id).addEventListener('input', updateTeamButtonLabels));
+    ['team1','team2'].forEach(id => $(id).addEventListener('input', updateTeamLabels));
 
     connect();
   </script>

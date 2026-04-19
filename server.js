@@ -62,6 +62,9 @@ function broadcast(session, target, msg) {
 
 function pickNext(session) {
   if (session.cards.length === 0) {
+    // Keine Karten mehr – Runde beenden und alle benachrichtigen
+    session.current = null;
+    broadcast(session, 'all', { type: 'noCards' });
     endRound(session);
     return;
   }
