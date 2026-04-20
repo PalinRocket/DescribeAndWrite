@@ -564,6 +564,7 @@
       $('menuView').classList.remove('active');
       $('gameView').classList.add('active');
       $('timerBox').style.display = 'flex';
+      $('timer').textContent = fmt(parseInt($('roundTime').value) || 60);
       $('backToMenuBtn').classList.remove('hidden');
       $('headerStatus').innerHTML = '<span id="connDot" class="ok"></span>Spiel läuft';
       $('noCardsHint').classList.add('hidden');
